@@ -1,0 +1,24 @@
+# STM32CubeIDE build output and local workspace
+/Debug/
+/Release/
+/.metadata/
+*.launch
+*.o
+*.d
+*.elf
+*.hex
+*.bin
+*.map
+*.list
+*.su
+*.cyclo
+*.log
+*.bak
+*.tmp
+Thumbs.db
+.DS_Store
+
+# LCD vendor dependencies and locally generated fingerprint
+/Drivers/lcd.a
+/Drivers/lcd_tool.exe
+/Drivers/fp.h
