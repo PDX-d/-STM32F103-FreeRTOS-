@@ -13,7 +13,7 @@ static KeyHandle_TypeDef button;
 
 static void Key4_Click(void)
 {
-    (void)Buzzer_Send();
+    (void)Buzzer_Send(BUZZER_CLICK);
     (void)RunModePanel_Deselect();
     (void)ScalePanel_Deselect();
     (void)CursorPanel_Deselect();

@@ -25,7 +25,7 @@ static void KeyUp_Repeat(uint32_t first)
 {
     if (first)
     {
-        (void)Buzzer_Send();
+        (void)Buzzer_Send(BUZZER_CLICK);
     }
     KeyUp_Adjust();
     vTaskDelay(pdMS_TO_TICKS(REPEAT_MS));
@@ -33,7 +33,7 @@ static void KeyUp_Repeat(uint32_t first)
 
 static void KeyUp_Click(void)
 {
-    (void)Buzzer_Send();
+    (void)Buzzer_Send(BUZZER_CLICK);
     KeyUp_Adjust();
 }
 

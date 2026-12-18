@@ -12,7 +12,7 @@
 #include "waveform_panel.h"
 #include "dmm_label.h"
 
-#define LCD_STACK_WORDS 256U
+#define LCD_STACK_WORDS 768U
 #define LCD_PRIORITY 1U
 #define LCD_RESET_MS 1U
 #define LCD_STARTUP_MS 5U

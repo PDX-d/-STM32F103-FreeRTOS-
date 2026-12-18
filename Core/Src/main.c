@@ -113,12 +113,17 @@ int main(void)
   /* USER CODE BEGIN 2 */
 
   /* Each module owns its task. Waveform_Process starts Dmm_Init. */
+  //蜂鸣器任务                      显示屏
   if (Buzzer_Init() != RESULT_OK || Lcd_Init() != RESULT_OK ||
+      //信号发生器                     按钮
       Generator_Init() != RESULT_OK || Keys_Init() != RESULT_OK ||
+	  //led                     波形捕获
       Led_Init() != RESULT_OK || Waveform_Init() != RESULT_OK)
   {
     Error_Handler();
   }
+  //发送开机音
+  (void)Buzzer_Send(BUZZER_START);
 
   vTaskStartScheduler();
   Error_Handler();
@@ -182,6 +187,35 @@ void SystemClock_Config(void)
 }
 
 /* USER CODE BEGIN 4 */
+
+// 保存发生栈溢出的任务信息
+static TaskHandle_t volatile overflowTask;
+static const char * volatile overflowName;
+
+// FreeRTOS 栈溢出钩子函数
+void vApplicationStackOverflowHook(TaskHandle_t xTask,
+                                   char *pcTaskName)
+{
+    // 关闭中断
+    __disable_irq();
+
+    // 记录发生溢出的任务
+    overflowTask = xTask;
+    overflowName = pcTaskName;
+
+    // 如果连接了调试器，自动触发断点
+    if ((CoreDebug->DHCSR & CoreDebug_DHCSR_C_DEBUGEN_Msk) != 0U)
+    {
+        __BKPT(0);
+    }
+
+    // 停止运行，保护现场
+    for (;;)
+    {
+        __NOP();
+    }
+}
+
 
 /* USER CODE END 4 */
 

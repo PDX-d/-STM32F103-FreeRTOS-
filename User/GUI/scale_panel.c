@@ -160,7 +160,8 @@ ResultT ScalePanel_Adjust(int direction)
     }
     else if (selection == SCALE_BUZZER)
     {
-        return Buzzer_SetEnabled(direction);
+        //上键开启，下键静音
+        return Buzzer_SetEnabled(direction > 0);
     }
     else
     {

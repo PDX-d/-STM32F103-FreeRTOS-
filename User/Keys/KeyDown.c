@@ -25,7 +25,7 @@ static void KeyDown_Repeat(uint32_t first)
 {
     if (first)
     {
-        (void)Buzzer_Send();
+        (void)Buzzer_Send(BUZZER_CLICK);
     }
     KeyDown_Adjust();
     vTaskDelay(pdMS_TO_TICKS(REPEAT_MS));
@@ -33,7 +33,7 @@ static void KeyDown_Repeat(uint32_t first)
 
 static void KeyDown_Click(void)
 {
-    (void)Buzzer_Send();
+    (void)Buzzer_Send(BUZZER_CLICK);
     KeyDown_Adjust();
 }
 
